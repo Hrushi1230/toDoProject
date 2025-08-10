@@ -18,4 +18,13 @@ addTaskBtn.addEventListener("click" ,addTask);
    `;
    taskList.appendChild(li);
    taskInput.value="";
+   console.log(taskList);
  }
+//remove task
+
+taskList.addEventListener("click", function(e){
+  if(e.target.classList.contains("remove-btn")){
+    e.target.parentElement.remove();
+  }
+});
+
