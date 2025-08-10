@@ -26,5 +26,8 @@ taskList.addEventListener("click", function(e){
   if(e.target.classList.contains("remove-btn")){
     e.target.parentElement.remove();
   }
+  if(e.target.tagName === "SPAN"){
+    e.target.classList.toggle("completed");
+  }
 });
 
