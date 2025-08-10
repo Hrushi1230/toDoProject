@@ -15,20 +15,39 @@ h1{
 }
 
 .container{
- margin: 80px auto;
+ margin: 30px auto;
  padding: 40px;
  text-align: center;
 }
 .input-item{
-    max-width: 300px;
+    width: 200px;
     height: 25px;
     border: none;
     border-radius: 5px;
 }
-button{
+.add-btn{
     height: 27px;
-    max-width: 50px;
+    width: 50px;
     border: node;
     background: greenyellow;
     border-radius: 5px;
+    margin-left: 10px;
+}
+ul{
+    list-style: none;
+    padding: 0;
+}
+li{
+    width: 250px;
+    height: 30px;
+    display: flex;
+    justify-content: space-between;
+    justify-items: center;
+    padding: 22px;
+    border-bottom: 1px solid #ddd;
+    margin-left: 500px;
+}
+.completed{
+    text-decoration: line-through;
+    color: gray;
 }

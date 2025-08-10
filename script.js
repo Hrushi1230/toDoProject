@@ -1,0 +1,21 @@
+const taskInput=document.getElementById("input-text");
+const addTaskBtn=document.getElementById("add-btn");
+const taskList=document.getElementById("todo-list");
+
+//task add
+
+
+addTaskBtn.addEventListener("click" ,addTask);
+
+ function addTask(){
+   let task=taskInput.value.trim();
+   
+   const li=document.createElement("li");
+
+   li.innerHTML =`
+    <span>${task}</span>
+    <button class="remove-btn">Remove</button>
+   `;
+   taskList.appendChild(li);
+   taskInput.value="";
+ }
