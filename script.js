@@ -1,33 +1,49 @@
-const taskInput=document.getElementById("input-text");
-const addTaskBtn=document.getElementById("add-btn");
-const taskList=document.getElementById("todo-list");
+//JavaScript ultimate step by step 
+//step 1: Save the data in array
+//step -2 : Generate the list of html
+//step -3 : Make it interactive
+ let toDoList= JSON.parse(localStorage.getItem("todoList"))|| [];
+ displayList();
 
-//task add
+ let addBtn = document.getElementById("add-btn");
 
+ addBtn.addEventListener("click", () =>{
+   let input =document.getElementById("input-text");
+   const inputValue = input.value.trim();
+   if (inputValue === "") {
+     alert("Please enter a valid task.");
+     return;
+   }
 
-addTaskBtn.addEventListener("click" ,addTask);
-
- function addTask(){
-   let task=taskInput.value.trim();
+   toDoList.push(inputValue);
    
-   const li=document.createElement("li");
+    displayList();
+   input.value = ""; // Clear the input field
+ });
 
-   li.innerHTML =`
-    <span>${task}</span>
-    <button class="remove-btn">Remove</button>
-   `;
-   taskList.appendChild(li);
-   taskInput.value="";
-   console.log(taskList);
+//function to display the list
+ function displayList(){
+  let tolist= document.getElementById("todo-list");
+  let html ="";
+
+   toDoList.forEach((item ,index)=> {
+    html += `
+    <li>
+    <span>${item}</span>
+    <button class="remove-btn" index-btn =${index}>Remove</button>
+    </li> `
+
+   });
+
+     tolist.innerHTML= html;
+     localStorage.setItem("todoList", JSON.stringify(toDoList));
  }
-//remove task
-
-taskList.addEventListener("click", function(e){
-  if(e.target.classList.contains("remove-btn")){
-    e.target.parentElement.remove();
-  }
-  if(e.target.tagName === "SPAN"){
-    e.target.classList.toggle("completed");
-  }
-});
-
+// Event delegation for remove button
+ document.getElementById("todo-list").addEventListener("click" , (event)=>{
+    if(event.target.classList.contains("remove-btn")){
+      let index =event.target.getAttribute("index-btn");
+      toDoList.splice(index, 1);
+      localStorage.setItem("todoList",JSON.stringify(toDoList));
+      displayList();
+    }
+   });
